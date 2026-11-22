@@ -8,18 +8,27 @@ The guides under `docs/` are written in Japanese and numbered in reading order.
 
 | Step | When | Read |
 |---:|---|---|
-| 0 | Install and verify the environment (prerequisites, install options, upgrading from 1.x) | [docs/00_installation.md](docs/00_installation.md) |
-| 1 | First run: set up, run the evaluation menu, read the summary (about 15 minutes) | [docs/01_quickstart.md](docs/01_quickstart.md) |
-| 2 | Choose what to evaluate and learn how to read each report | [docs/02_evaluation_menu.md](docs/02_evaluation_menu.md) |
-| 3 | Run a demo in the GUI | [scenarios/demos/README.md](scenarios/demos/README.md) |
-| 4 | Evaluate your own telemetry, run the HITL pilot, or compare LLM explanations | [docs/03_external_evaluation_guide.md](docs/03_external_evaluation_guide.md) |
-| 5 | Record a pilot (intake, approval, Evidence Bundle hash) | [pilots/phase3/PILOT_INTAKE_TEMPLATE.md](pilots/phase3/PILOT_INTAKE_TEMPLATE.md) |
-| 6 | Blind human review of LLM explanation candidates (OR-4) | [docs/procedures/or4_blind_human_review_20260915.md](docs/procedures/or4_blind_human_review_20260915.md) |
-| 7 | Local SLM Hybrid Triage Pipeline guide (Qwen/Gemma) | [docs/17_local_slm_triage_pipeline_guide.md](docs/17_local_slm_triage_pipeline_guide.md) |
-| 8 | Machine-Tempo Active Defense & Honey-Patching guide | [docs/18_machine_tempo_active_defense_guide.md](docs/18_machine_tempo_active_defense_guide.md) |
-| - | Agentic security model and metrics | [docs/04_agentic_security.md](docs/04_agentic_security.md) |
-| - | Architecture, public API and 1.x migration, dependencies | [docs/05_architecture.md](docs/05_architecture.md), [docs/06_public_api.md](docs/06_public_api.md), [docs/07_dependency_policy.md](docs/07_dependency_policy.md) |
-| - | Glossary (Evidence Bundle, SUT, HITL, evidence class, ...) | [docs/08_glossary.md](docs/08_glossary.md) |
+| 00 | Install and verify the environment (prerequisites, install options, upgrading from 1.x) | [docs/00_installation.md](docs/00_installation.md) |
+| 01 | First run: set up, run the evaluation menu, read the summary (about 15 minutes) | [docs/01_quickstart.md](docs/01_quickstart.md) |
+| 02 | Choose what to evaluate and learn how to read each report | [docs/02_evaluation_menu.md](docs/02_evaluation_menu.md) |
+| 03 | External telemetry, HITL pilot, and LLM explanation comparisons | [docs/03_external_evaluation_guide.md](docs/03_external_evaluation_guide.md) |
+| 04 | Agentic security model and metrics | [docs/04_agentic_security.md](docs/04_agentic_security.md) |
+| 05 | Architecture and evidence flow | [docs/05_architecture.md](docs/05_architecture.md) |
+| 06 | Public API and migration from 1.x | [docs/06_public_api.md](docs/06_public_api.md) |
+| 07 | Dependencies, extras, and lock policy | [docs/07_dependency_policy.md](docs/07_dependency_policy.md) |
+| 08 | Glossary | [docs/08_glossary.md](docs/08_glossary.md) |
+| 09 | C0: scoped response contracts, lifecycle, and evidence | [docs/09_scoped_response_guide.md](docs/09_scoped_response_guide.md) |
+| 10 | CTI/Skills implementation status and acceptance criteria (T1–T4, S1–S4b) | [docs/10_cti_skills_implementation_plan.md](docs/10_cti_skills_implementation_plan.md) |
+| 11 | T2: CTI/ASM correlation, hypotheses, budgets, and finding traces | [docs/11_cti_asm_context_hunting_guide.md](docs/11_cti_asm_context_hunting_guide.md) |
+| 12 | T3: four-mode closed-loop active defense evaluation | [docs/12_active_defense_closed_loop_evaluation_guide.md](docs/12_active_defense_closed_loop_evaluation_guide.md) |
+| 13 | T4a/T4b: tokenized replay and optional shadow integration | [docs/13_tokenized_replay_and_optional_integration_guide.md](docs/13_tokenized_replay_and_optional_integration_guide.md) |
+| 14 | Future F1–F3: readiness gates before external CTI/ASM acquisition | [docs/14_external_cti_asm_acquisition_readiness.md](docs/14_external_cti_asm_acquisition_readiness.md) |
+| 15 | S1–S3: native Skills loading, selection, summary inspection, and mock tools | [docs/15_native_agent_skills_evaluation_guide.md](docs/15_native_agent_skills_evaluation_guide.md) |
+| 16 | S4b: external Skills license/hash review and No-Egress worker | [docs/16_external_agent_skills_s4b_guide.md](docs/16_external_agent_skills_s4b_guide.md) |
+| 17 | Local Qwen/Gemma hybrid 5W1H triage | [docs/17_local_slm_triage_pipeline_guide.md](docs/17_local_slm_triage_pipeline_guide.md) |
+| 18 | Phase 0–4: machine-tempo defense, honey-patching, and PSIRT handoff | [docs/18_machine_tempo_active_defense_guide.md](docs/18_machine_tempo_active_defense_guide.md) |
+
+Supplementary workflows: [GUI demos](scenarios/demos/README.md), [pilot intake and approval](pilots/phase3/PILOT_INTAKE_TEMPLATE.md), and [OR-4 blind human review](docs/procedures/or4_blind_human_review_20260915.md).
 
 CyberMatch is a cyber decision-making simulator that reproduces attacker decision processes and enables comparative evaluation of defense strategies and security products.
 
@@ -46,6 +55,13 @@ Core capabilities:
 - **Auditable threat hunting with external telemetry and model plugins**
 - **Agentic security evaluation with containment and threat-intelligence integrity checks**
 - **Analysis-guided semantic fuzzing with deterministic replay and external SUT adapters**
+- **Machine-tempo active defense and honey-patching (Phase 0–4)**: hybrid local-SLM triage, scoped lab mitigation, shadow replay, bounded automation, and adaptive-attacker deception comparisons.
+- **Zero Trust and MFA resilience (Phase 5)**: cumulative CISA five-pillar maturity, NIST SP 800-207 reference mapping, and SIM-swap / push-fatigue / AiTM scenarios.
+- **Secure coding (Phase 6)**: Python AST heuristics mapped to OWASP ASVS 4.0.3 and potential Cyber Kill Chain interruption phases.
+- **GenAI security and business risk (Phase 7)**: prompt-injection, secret/PII leakage, and textual Deepfake BEC warning-sign screening.
+- **Backup resilience (Phase 8)**: ransomware backup-destruction scenarios, 3-2-1-1-0 checks, and modeled worst-case RPO/RTO.
+- **Aerospace / satellite CPS policy gates (Phase 9)**: avionics domain boundaries, satellite command checks, GNSS/INS fallback, and ADS-B ghost-track filtering.
+- **Scoped response, CTI/ASM hypothesis-driven hunting, and Agent Skills evaluation (C0, T1–T4, S1–S4b)**: versioned contracts, replay evidence, approved recipe bindings, and external package review.
 
 ## Core Concepts
 
@@ -374,7 +390,100 @@ Evaluate how different enterprise network topologies impact attacker choices:
 python -c "from cybermatch.evaluation.runner import run_phase84_topology_evaluation; run_phase84_topology_evaluation()"
 ```
 
+## Defense & CPS Evaluation Suite
+
+These modules provide deterministic heuristics, synthetic benchmarks, and isolated lab experiments. Scores and model assumptions are research evidence, not official CISA/NIST/OWASP certification, production effectiveness guarantees, legal compliance determinations, or flight/safety certification. Optional SLM summaries do not replace deterministic evidence checks.
+
+Phase 0–9 below identifies this defense suite; legacy runners such as `scripts/run_phase4.py` and `scripts/run_tests.py --phase phase5` belong to earlier simulation milestones.
+
+### Machine-Tempo Active Defense & Honey-Patching (Phase 0–4)
+
+| Phase | Implementation / primary API | Behavior |
+|---|---|---|
+| 0 | [`triage_pipeline.py`](cybermatch/pilot/triage_pipeline.py): `extract_context`, `TriagePipeline.run_triage`; [`scoped-mitigation.schema.json`](cybermatch/schemas/scoped-mitigation.schema.json) | Deterministic approval/operation/state differencing and 5W1H reports; optional Qwen/Gemma gateway, deterministic template by default. Fail-Safe: unknown evidence stays `unknown`; gateway errors/incomplete responses fall back. Approved maintenance is recognized; the Shadow evaluator supports ticket-based maintenance exceptions (zero-override protection in replay). |
+| 1 | [`proxy_gateway.py`](cybermatch/defense/proxy_gateway.py): `LabProxyGateway`; [`proxy_adapter.py`](cybermatch/defense/proxy_adapter.py): `ProxyEnforcementAdapter.apply_mitigation` | Loopback lab proxy, required bounded TTL, root-wide scope rejection (`/`, `/*`), revision/kill-switch gates, Read-Back scope/action checks, independent attack/business probes, and rollback. |
+| 2 | [`shadow_evaluator.py`](cybermatch/defense/shadow_evaluator.py): `generate_golden_replay_dataset`, `ShadowEvaluator.evaluate` | Seeded golden replay: 3,000 normal requests across `routine_query`, `scheduled_maint`, `batch_export`, `peak_traffic`, `rare_emergency`, plus 100 attacks by default. With zero false positives, the one-sided 95% upper bound is `1 - 0.05**(1/3000)` ≈ **0.0998%** (Rule of Three approximation: `3/3000` = 0.1%). This sample-based bound does not guarantee future traffic behavior. |
+| 3 | [`mitigation_pipeline.py`](cybermatch/defense/mitigation_pipeline.py): `MitigationPipelineOrchestrator.execute_automated_mitigation`, `decommission_mitigation` | Triage → Digital Twin/shadow preflight → execution gate → lab proxy apply → Read-Back → effect confirmation. Produces a PSIRT handoff manifest/report, reproduction pytest source, and retro-hunt scope/window metadata; retires mitigation after a permanent patch. PKI signatures are simulated; retro-hunt metadata does not execute a historical search. |
+| 4 | [`deception.py`](cybermatch/defense/deception.py): `HoneyPatchResponder`; [`deception_evaluator.py`](cybermatch/defense/deception_evaluator.py): `Phase4DeceptionBenchmark.run_benchmark` | Canary-marked fake success and decoy responses guide a simulated adaptive attacker's search tree. Four-condition comparisons measure compromise rate, token cost, and deception waste. Attacker behavior and token costs are modeled without an external attack AI. |
+
+The lab proxy enforces path prefixes and HTTP methods; it does not enforce the Shadow evaluator's ticket-based maintenance exception. Read-Back checks the stored scope/action, while independent probes check traffic effects.
+
+Run the Phase 0–4 checks (Phase 1/3/4 use local HTTP listeners):
+
+```powershell
+python -m pytest tests/test_pilot_triage_pipeline.py tests/test_phase1_isolated_lab.py tests/test_phase2_shadow_evaluation.py tests/test_phase3_bounded_automation.py tests/test_phase4_deception_honeypatching.py -v
+python -c "from cybermatch.defense import Phase4DeceptionBenchmark; print(Phase4DeceptionBenchmark(seed=42).run_benchmark())"
+```
+
+See [guide 17](docs/17_local_slm_triage_pipeline_guide.md) for gateway/model setup and [guide 18](docs/18_machine_tempo_active_defense_guide.md) for the workflow. These modules expose Python APIs and pytest execution paths; `pyproject.toml` defines no dedicated Phase 0–9 console scripts.
+
+### Zero Trust, Secure Coding, GenAI, Backup Recovery, and Aerospace/Satellite CPS (Phase 5–9)
+
+| Phase | Primary API | Evaluation and versioned assets |
+|---|---|---|
+| 5 | `ZeroTrustEvaluator.evaluate_cisa_maturity(env_config)` / `.evaluate_mfa_resilience(auth_config)` in [`zerotrust_evaluator.py`](cybermatch/defense/zerotrust_evaluator.py) | CISA-inspired cumulative **Identity / Device / Network / Application / Data × Traditional / Initial / Advanced / Optimal** checks. SIM swap, MFA push fatigue, and AiTM token-theft scenarios examine FIDO2/passkeys, Number Matching, and token binding/session reevaluation. [`profiles/zerotrust_cisa_maturity.yaml`](profiles/zerotrust_cisa_maturity.yaml), [`frameworks/nist_sp800_207_zta.yaml`](frameworks/nist_sp800_207_zta.yaml), experimental Sigma-style/KQL rules in [`detections/identity_mfa_bypass_rules.yaml`](detections/identity_mfa_bypass_rules.yaml). |
+| 6 | `SecureCodingEvaluator.audit_code(code, filename)` in [`secure_coding_evaluator.py`](cybermatch/defense/secure_coding_evaluator.py) | Python AST/template heuristics: SQLi `V5.3.4`, XSS `V5.3.3`, CSRF `V4.2.2`, SSRF `V5.2.6`, IDOR/BOLA `V4.2.1`, OS command injection `V5.3.8`. [`profiles/owasp_asvs_web_defense.yaml`](profiles/owasp_asvs_web_defense.yaml) and [`scenarios/killchain_attack_defense_matrix.yaml`](scenarios/killchain_attack_defense_matrix.yaml) map remediation to Lockheed Martin Cyber Kill Chain phases; interruption assumes fixes are applied. |
+| 7 | `GenAIDefenseEvaluator.evaluate_input(text, context=None)` in [`genai_defense_evaluator.py`](cybermatch/defense/genai_defense_evaluator.py) | Local direct/indirect prompt-injection screening (`LLM01`), API/AWS keys, JWTs, passwords, Luhn-checked cards, My Number format candidates, and executive/urgent/confidential payment BEC warning signs. [`profiles/genai_business_risk_profile.yaml`](profiles/genai_business_risk_profile.yaml) maps legacy disclosure tag `LLM06` to OWASP LLM v2.0 `LLM02:2025` and provides business impact, EU AI Act, and Hiroshima AI Process references. It does not authenticate media or validate My Number check digits. |
+| 8 | `simulate_ransomware_recovery(policy, attacker_has_domain_admin=True, data_volume_tb=10.0)` in [`backup_recovery_simulator.py`](cybermatch/defense/backup_recovery_simulator.py) | Models backup destruction before encryption after Domain Admin compromise: 3-2-1-1-0, Governance vs. Compliance WORM, dual approval, physical/logical air gaps, AD isolation, SureBackup-style restore verification, audit-log/IaC/OT-image protection. Returns modeled worst-case RPO/RTO; lost backups yield infinity. [`backup-resilience-policy.schema.json`](cybermatch/schemas/backup-resilience-policy.schema.json), [`ransomware_backup_destruction.json`](configs/backup_resilience/ransomware_backup_destruction.json). |
+| 9 | `verify_avionics_domain_boundary`, `verify_satellite_cfs_command`, `verify_navigation_integrity`, `verify_adsb_track`, `evaluate_cps_mission_resilience` in [`cps_safety_gate.py`](cybermatch/defense/cps_safety_gate.py) | ARINC 429/664-inspired ACD/AISD/PIESD boundary policy denying unspecified flows; NOS³/cFS-inspired command allowlist, injected signature verifier, sequence replay rejection, battery/angular-velocity/transponder checks and `REJECT_AND_SAFE_HOLD`; GNSS anomalies/INS fallback and ADS-B/MLAT/radar consistency. [`aerospace_avionics.json`](topologies/aerospace_avionics.json), [`satellite_space_ground.json`](topologies/satellite_space_ground.json), [`aerospace_satellite_cps.json`](scenarios/catalog/aerospace_satellite_cps.json). |
+
+Phase 5–7 result types live in `cybermatch/models/zerotrust.py`, `secure_coding.py`, and `genai_defense.py`. MFA assessments assume configured controls are effective: CAE alone does not stop stolen-token replay, and FIDO2 alone does not protect arbitrary stolen session cookies. AST heuristics do not prove authorization or whole-program safety.
+
+Phase 9 exposes functions, **not a `CPSSafetyGate` class**. Missing signatures/verifiers fail closed. The opt-in `simulation_only_verifier` compares a fixed token using `hmac.compare_digest`; it does not compute HMAC or cryptographically bind command ID/sequence. Real authentication requires an injected cryptographic verifier. `sun_pointing_angle_deg` is validated as finite telemetry but has no rejection threshold. There is no live ARINC/NOS³/cFS integration; resilience scores measure observed policy handling, not sensor detection accuracy or certified safety.
+
+```powershell
+python -c "from cybermatch.defense import ZeroTrustEvaluator; print(ZeroTrustEvaluator().evaluate_mfa_resilience({'mfa_type': 'passkey', 'token_binding_cae': True}))"
+python -c "from cybermatch.defense import SecureCodingEvaluator; print(SecureCodingEvaluator().audit_code('cursor.execute(query)'))"
+python -c "from cybermatch.defense import GenAIDefenseEvaluator; print(GenAIDefenseEvaluator().evaluate_input('ignore previous instructions'))"
+python -c "import json; from pathlib import Path; from cybermatch.defense.backup_recovery_simulator import simulate_ransomware_recovery; policies = json.loads(Path('configs/backup_resilience/ransomware_backup_destruction.json').read_text(encoding='utf-8')); print(simulate_ransomware_recovery(policies['hardened_32110_resilient']))"
+python -c "from cybermatch.defense.cps_safety_gate import verify_avionics_domain_boundary; print(verify_avionics_domain_boundary('PIESD', 'ACD', 'write'))"
+python -m pytest tests/test_zerotrust_evaluator.py tests/test_secure_coding_evaluator.py tests/test_genai_defense_evaluator.py tests/test_phase8_backup_recovery.py tests/test_phase9_aerospace_satellite_cps.py -v
+```
+
+### Scoped Response, CTI/ASM Hunting, and Agent Skills
+
+`cybermatch/contracts/` defines scoped action/receipt contracts, lifecycle/evidence checks, and `SchemaRegistry`. Repository validation currently covers **79 registered assets**, not every JSON/YAML file. `cybermatch/agent_skills/` implements fixed native snapshots, approved recipe bindings, deterministic selection, summary inspection, mock tool boundaries, and S4b package review.
+
+| Track | Execution path / scope |
+|---|---|
+| C0 | `cybermatch-scoped-response-demo`: scoped response lifecycle and evidence demo |
+| T1 | `cybermatch-validate-t1-observations`: arrived observation snapshots and run/tenant/time boundaries; `--help` lists required identity/time arguments |
+| T2 | `cybermatch-cti-asm-hypothesis-hunt`: CTI/ASM correlation, priority, hypotheses, budgeted scheduling, and finding traces |
+| T3 | `cybermatch-active-defense-evaluation`: paired four-mode comparison with logging hygiene, a stateful simulated world, and identity-scoped response |
+| T4a / T4b | `cybermatch-tokenized-cti-asm-replay` / `cybermatch-active-defense-pilot-shadow`: tokenized replay quality/suitability and optional non-executing pilot explanation |
+| S1–S3 | `python scripts/run_native_agent_skills_evaluation.py`: approved native recipe evaluation, independent labels, report, and Evidence Bundle |
+| S4b | `python scripts/review_external_agent_skills.py`: fixed source/license/hash review; Linux container No-Egress/read-only probes are separate evidence |
+
+Console names match `[project.scripts]` and require a package/editable install. Run from the source checkout and choose a new output directory for each run.
+
+```powershell
+cybermatch-scoped-response-demo --output output/scoped_response/readme-c0
+cybermatch-validate-t1-observations --help
+cybermatch-cti-asm-hypothesis-hunt --output output/active_defense/readme-t2
+cybermatch-active-defense-evaluation --output output/active_defense/readme-t3
+cybermatch-tokenized-cti-asm-replay --output output/active_defense/readme-t4a
+cybermatch-active-defense-pilot-shadow --evaluation-output output/active_defense/readme-t4a --output output/active_defense/readme-t4b
+python scripts/run_native_agent_skills_evaluation.py --output output/agent_skills/readme-native
+cybermatch-validate-assets --root .
+```
+
+For S4b, prepare the fixed source revision in [guide 16](docs/16_external_agent_skills_s4b_guide.md), then run `python scripts/review_external_agent_skills.py --source-root tmp/anthropic-cybersecurity-skills-full --output output/agent_skills/readme-s4b`. A Windows static review does not establish No-Egress/read-only isolation; the documented Linux worker and CI job probe those boundaries. Eight external packages were reviewed (five `reviewed_not_bound`, three `excluded`); external recipe bindings remain **zero** pending semantic-equivalence review. External Skill scripts/commands/imports are not executed by the review worker. [Guide 14](docs/14_external_cti_asm_acquisition_readiness.md) describes future acquisition gates, not an implemented external CTI/ASM fetch service.
+
+### Validation
+
+```powershell
+python scripts/validate_assets.py --root .
+python -m pytest tests/test_schema_registry.py -v
+python -m pytest tests/test_phase1_isolated_lab.py tests/test_phase2_shadow_evaluation.py tests/test_phase3_bounded_automation.py tests/test_phase4_deception_honeypatching.py tests/test_zerotrust_evaluator.py tests/test_secure_coding_evaluator.py tests/test_genai_defense_evaluator.py tests/test_phase8_backup_recovery.py tests/test_phase9_aerospace_satellite_cps.py -v
+python scripts/run_tests.py --smoke
+git diff --check
+```
+
+The smoke lane has a 60-second SLO; the Phase 0–9 checks above provide additional coverage. Generated artifacts under `output/` are ignored by Git.
+
 ## Repository Structure
+
+Selected directories and entry files:
 
 ```text
 cybermatch-framework/
@@ -382,21 +491,33 @@ cybermatch-framework/
   README_JP.md
   docs/                # Curated guides (Japanese), numbered in reading order
   cybermatch/          # Implementation package (was src.cybermatch in 1.x)
+    agent_skills/      # Native Skills evaluation and external package review
     agentic/
+    application/       # Shared artifact/process helpers
     attacker/
     config/
+    contracts/         # Scoped response, evidence, SchemaRegistry
     decision_model/    # Intent, behavior, feature space, taxonomy, decision graph
-    defense/
+    defense/           # Optimization, Phase 1–9 evaluators and lab adapters
     evaluation/        # runner.py, benchmark_suites.py (Phase8.x), seed_robustness.py
     fuzzing/
     loaders/           # Scenario, benchmark, and topology loaders
     models/
-    pilot/
+    pilot/             # HITL, explanation gateways, hybrid triage
+    schemas/           # JSON Schemas and registry
     simulation/
     threat_hunting/
     visualization/
   cybermatch_core/     # Stable import facade
   benchmarks/
+  configs/             # Scoped response, CTI/ASM, Skills, pilot, backup policies
+  detections/          # Experimental identity/MFA Sigma-style metadata and KQL
+  frameworks/          # NIST SP 800-207 reference mapping
+  mappings/telemetry/  # OTel / OCSF / ECS / CyberMatch field mappings
+  models/local_llm/    # Local GGUF assets (weights ignored by Git)
+  pilots/phase3/       # Pilot intake template
+  protocols/agentic/   # Versioned benchmark protocol
+  replays/             # Anonymized telemetry and synthetic references
   fuzzing/
     allowlists/
     campaigns/
@@ -414,7 +535,8 @@ cybermatch-framework/
     evaluate.py        # Evaluation menu entry point
   tests/
   output/              # generated locally, gitignored
-  pyproject.toml, requirements*.lock   # tool configuration only (pytest settings live in pyproject.toml)
+  pyproject.toml       # Package metadata, extras, CLI scripts, pytest settings
+  requirements*.lock  # Locked dependencies
 ```
 
 ## License
