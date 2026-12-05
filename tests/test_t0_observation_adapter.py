@@ -1,5 +1,6 @@
 """T1開始時点の到着時刻・境界・真値分離を検証する。"""
 
+import inspect
 import json
 from pathlib import Path
 
@@ -44,7 +45,7 @@ def test_adapter_rejects_boundary_and_invalid_time(field, value):
 
 
 def test_adapter_has_no_truth_input_and_rejects_unknown_pii_field():
-    assert "truth" not in T0ObservationAdapter.adapt.__annotations__
+    assert "truth" not in inspect.get_annotations(T0ObservationAdapter.adapt)
     item = payload()
     item["observation"]["email"] = "person@example.invalid"
     with pytest.raises(T0ObservationAdapterError):

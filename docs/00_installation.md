@@ -16,7 +16,7 @@ flowchart LR
 
 | 項目 | 必須/任意 | 要件 | 確認コマンド |
 |---|---|---|---|
-| Python | 必須 | 3.12 以上(64-bit 推奨) | `python --version` |
+| Python | 必須 | 3.12 以上(推奨 3.14、64-bit 推奨) | `python --version` |
 | Git | 必須 | リポジトリとサブモジュールの取得 | `git --version` |
 | OS | 必須 | Windows 11 / Linux / macOS(CI は Windows と Ubuntu で検証) | - |
 | ディスク | 必須 | 依存パッケージと評価出力で 1〜2 GB 程度 | - |
@@ -149,7 +149,7 @@ deactivate
 | `python` が見つからない / 3.11 以下が起動する | PATH の Python が古い | Windows は `py -3.12 -m venv .venv` で作成する |
 | `ModuleNotFoundError: No module named 'cybermatch_core'` | 仮想環境が無効、またはインストール前 | 仮想環境を有効にして手順4を実行 |
 | `ModuleNotFoundError: No module named 'src'` / `'scenario_loader'` | 1.x の import が残っている | 手順7の対応表で書き換える |
-| `pip install` が CVXPY などのビルドで失敗 | Python 3.12 以外、または 32-bit | 64-bit の Python 3.12 で仮想環境を作り直す |
+| `pip install` が CVXPY などのビルドで失敗 | Python 3.12 / 3.14 以外、または 32-bit | 64-bit の Python 3.14 で仮想環境を作り直す |
 | `run_tests.py --smoke` が `timeout` で失敗 | 初回実行でキャッシュ作成に時間がかかった | もう一度実行する。続く場合は `--fast` で個別の失敗を確認 |
 | GUI が開かない | ポート 8501 が使用中 | `streamlit run apps/streamlit_app.py --server.port 8502` |
 | フォルダーが削除できない(アクセス拒否) | 別のアカウントやサンドボックスが作成したファイル | 管理者の PowerShell で `takeown /f <フォルダー> /r /d y` → `icacls <フォルダー> /grant "$env:USERNAME:F" /t` → 削除 |

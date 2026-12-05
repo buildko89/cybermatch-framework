@@ -46,7 +46,7 @@ flowchart LR
 ## 3ステップで試す
 
 ```powershell
-# 1. 環境構築(Python 3.12 以上)
+# 1. 環境構築(Python 3.12 以上、推奨 3.14)
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1          # Linux / macOS: source .venv/bin/activate
 python -m pip install -r requirements-dev.lock

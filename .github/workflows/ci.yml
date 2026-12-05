@@ -14,19 +14,21 @@ permissions:
 
 jobs:
   package-and-fast-tests:
-    name: Python 3.12 / ${{ matrix.os }}
+    name: Python ${{ matrix.python }} / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+        # 3.12 stays in the matrix during the Python 3.14 migration.
+        python: ["3.12", "3.14"]
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: requirements-dev.lock
 
@@ -64,7 +66,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pytest-${{ matrix.os }}-py312
+          name: pytest-${{ matrix.os }}-py${{ matrix.python }}
           path: output/test-results/*.xml
           if-no-files-found: warn
 
@@ -72,7 +74,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: agentic-resilience-${{ matrix.os }}-py312
+          name: agentic-resilience-${{ matrix.os }}-py${{ matrix.python }}
           path: output/agentic-resilience-ci/*
           if-no-files-found: warn
 
@@ -80,7 +82,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: dist-${{ matrix.os }}-py312
+          name: dist-${{ matrix.os }}-py${{ matrix.python }}
           path: dist/*
 
   nightly-full:
@@ -94,7 +96,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: requirements-dev.lock
 
@@ -132,7 +134,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
           cache: pip
 
       - name: Install core only
@@ -152,7 +154,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: requirements-dev.lock
 
@@ -182,7 +184,7 @@ jobs:
           --output output/agent_skills/s4b-review
 
       - name: Pull the worker image before closing network access
-        run: docker pull python:3.12-slim
+        run: docker pull python:3.14-slim
 
       - name: Probe No-Egress and read-only host boundaries
         run: |
@@ -195,7 +197,7 @@ jobs:
             -v "$GITHUB_WORKSPACE:/repo:ro" \
             -v "$GITHUB_WORKSPACE/tmp/s4b-source:/external:ro" \
             -v "$GITHUB_WORKSPACE/output/agent_skills/s4b-sandbox:/output:rw" \
-            python:3.12-slim \
+            python:3.14-slim \
             python /repo/scripts/run_external_skill_sandbox_probe.py \
               --repository-root /repo --source-root /external \
               --manifest /repo/configs/agent_skills/external_review/s4b_external_candidates_v1.json \

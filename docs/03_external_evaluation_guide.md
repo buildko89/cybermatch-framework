@@ -30,7 +30,7 @@
 
 | 項目 | 現在の対応状況 |
 |---|---|
-| Python | 3.12以上 |
+| Python | 3.12以上（推奨 3.14） |
 | 同梱replay | OCSF形式の匿名化済みagentic boundary escape fixture |
 | Pilot UI | 同梱replay、mapping、recipe、scenarioに固定 |
 | 独自CSV／JSONL | CLIの`run_external_replay.py`で対応 |
@@ -135,7 +135,7 @@ flowchart TD
 | 項目 | 必須／任意 | 要件 |
 |---|---|---|
 | Git | 必須 | 配布元revisionの取得と識別 |
-| Python | 必須 | 3.12以上、64-bit推奨 |
+| Python | 必須 | 3.12以上（推奨 3.14）、64-bit推奨 |
 | Disk | 必須 | repository、Python依存、評価出力用の空き容量 |
 | Browser | UI利用時 | localhostのStreamlitへ接続可能 |
 | Network | 条件付き | 初回依存導入、Qwen download、Orca利用時のみ |
@@ -980,7 +980,7 @@ F1=1.0は、そのGround Truth、mapping、recipe、dataset、seedの範囲内�
 
 ```mermaid
 flowchart TD
-    A[配布revisionとlicenseを確認] --> B[Python 3.12 venv]
+    A[配布revisionとlicenseを確認] --> B[Python 3.14 venv]
     B --> C[Smoke test]
     C --> D[同梱replayをCLI実行]
     D --> E[Evidence Bundleを検証]
