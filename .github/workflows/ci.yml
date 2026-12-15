@@ -16,12 +16,24 @@ jobs:
   package-and-fast-tests:
     name: Python ${{ matrix.python }} / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    # The next Python version is an early-warning lane: it may fail without failing the workflow.
+    continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        # 3.12 stays in the matrix during the Python 3.14 migration.
-        python: ["3.12", "3.14"]
+        # Windows: 3.14 only (python.org stopped shipping Windows installers for 3.12).
+        # Linux/macOS: 3.12 stays supported (e.g. Ubuntu 24.04 LTS ships 3.12 and keeps patching it).
+        python: ["3.14"]
+        experimental: [false]
+        include:
+          - os: ubuntu-latest
+            python: "3.12"
+            experimental: false
+          # Next version (yearly review): checked early, allowed to fail.
+          - os: ubuntu-latest
+            python: "3.15"
+            experimental: true
 
     steps:
       - uses: actions/checkout@v4
