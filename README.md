@@ -126,7 +126,7 @@ CyberMatch consists of a Python-based simulation engine and a visual Streamlit G
 
 ### 1. Environment Setup
 
-Install the full local application in a Python 3.14 environment (3.12 is also supported):
+Install the full local application in a Python 3.14 environment:
 
 ```bash
 python -m venv .venv

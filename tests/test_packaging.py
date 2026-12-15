@@ -27,7 +27,7 @@ def test_dependency_contract_has_minimal_core_and_explicit_extras():
         "llama-cpp-python>=0.3.35,<0.4"
     ]
     assert "llama-cpp-python>=0.3.35,<0.4" not in project["optional-dependencies"]["all"]
-    assert project["requires-python"] == ">=3.12"
+    assert project["requires-python"] == ">=3.14"
     assert {
         "cybermatch-agentic-benchmark",
         "cybermatch-fuzz",
