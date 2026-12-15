@@ -30,7 +30,7 @@
 
 | 項目 | 現在の対応状況 |
 |---|---|
-| Python | 3.14以上 |
+| Python | Windowsは3.14、Linux / macOSは3.12以上（推奨 3.14） |
 | 同梱replay | OCSF形式の匿名化済みagentic boundary escape fixture |
 | Pilot UI | 同梱replay、mapping、recipe、scenarioに固定 |
 | 独自CSV／JSONL | CLIの`run_external_replay.py`で対応 |
@@ -135,7 +135,7 @@ flowchart TD
 | 項目 | 必須／任意 | 要件 |
 |---|---|---|
 | Git | 必須 | 配布元revisionの取得と識別 |
-| Python | 必須 | 3.14以上、64-bit推奨 |
+| Python | 必須 | Windowsは3.14、Linux / macOSは3.12以上（推奨 3.14）、64-bit推奨 |
 | Disk | 必須 | repository、Python依存、評価出力用の空き容量 |
 | Browser | UI利用時 | localhostのStreamlitへ接続可能 |
 | Network | 条件付き | 初回依存導入、Qwen download、Orca利用時のみ |
@@ -861,7 +861,7 @@ F1=1.0は、そのGround Truth、mapping、recipe、dataset、seedの範囲内�
 
 | 症状 | 主な原因 | 対応 |
 |---|---|---|
-| `Python 3.14`未満 | unsupported runtime | Python 3.14以上でvenvを再作成 |
+| `Python 3.12`未満（Windowsは3.14未満） | unsupported runtime | Windowsは3.14、Linux / macOSは3.12以上でvenvを再作成 |
 | import error | venv未有効、editable install未実施 | activation後にlockと`--no-deps -e .`を再導入 |
 | `output path already exists` | 同じ評価IDを再利用 | 既存結果を削除せず、新run IDを使う |
 | mapping missing fields | 入力column名とmapping不一致 | flat key、case、timestamp fieldを確認 |
@@ -887,7 +887,7 @@ F1=1.0は、そのGround Truth、mapping、recipe、dataset、seedの範囲内�
 
 - [ ] `LICENSE`を確認し、利用目的が許諾範囲内である。
 - [ ] 配布revision／archive hashを記録した。
-- [ ] Python 3.14以上の独立venvを使った。
+- [ ] 独立venvを使った（Windowsは3.14、Linux / macOSは3.12以上）。
 - [ ] `python scripts/run_tests.py --smoke`が成功した。
 
 ### Input

@@ -15,7 +15,7 @@ flowchart LR
 
 | 項目 | 要件 |
 |---|---|
-| Python | 3.14 以上(64-bit 推奨) |
+| Python | Windows は 3.14、Linux / macOS は 3.12 以上(推奨 3.14)。64-bit 推奨 |
 | OS | Windows 11 / Linux / macOS(CI は Ubuntu と Windows で検証) |
 | ディスク | 依存パッケージと出力用に数百MB |
 | ネットワーク | 初回の `pip install` 時のみ |

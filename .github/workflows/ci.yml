@@ -22,10 +22,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        # Python 3.14 only since the migration finished (2026-12-15).
+        # Windows: 3.14 only (python.org stopped shipping Windows installers for 3.12).
+        # Linux/macOS: 3.12 stays supported (e.g. Ubuntu 24.04 LTS ships 3.12 and keeps patching it).
         python: ["3.14"]
         experimental: [false]
         include:
+          - os: ubuntu-latest
+            python: "3.12"
+            experimental: false
           # Next version (yearly review): checked early, allowed to fail.
           - os: ubuntu-latest
             python: "3.15"
